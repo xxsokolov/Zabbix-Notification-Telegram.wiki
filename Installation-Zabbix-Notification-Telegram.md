@@ -7,7 +7,11 @@
 
 `python3 -m venv venv` or `virtualenv venv --python=python3`
 
+`source venv/bin/activate`
+
 `pip install -r .requirements`
+
+`deactivate`
 
 `chmod +x zbxTelegram.py`
 
