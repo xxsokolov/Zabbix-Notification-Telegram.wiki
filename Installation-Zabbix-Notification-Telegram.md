@@ -5,6 +5,8 @@
 
 `mv zbxTelegram_config.example.py zbxTelegram_config.py`
 
+`chown zabbix:zabbix zbxTelegram_files`
+
 `python3 -m venv venv` or `virtualenv venv --python=python3`
 
 `source venv/bin/activate`
