@@ -1,3 +1,12 @@
+* [Установка](#Установка)
+* [Настройка](#Настройка)
+  * [Настройка конфигурационного файла](#Настройка-конфигурационного-файла)
+  * [Настройка способа оповещения](#Настройка-способа-оповещения)
+  * [Настройка действия](#Настройка-действия)
+* [Тестирование](#)
+
+## Установка
+
 * Становимся пользователем, от имени которого будет работать скрипт на системном уровне (по-умолчанию `zabbix`)
 ```bash
 sudo su - zabbix
@@ -53,11 +62,9 @@ chmod +x zbxTelegram.py
 vim zbxTelegram_config.py
 ```
  
- 
-<a name="Configuration"><h3>Configuration</h2></a>
+## Настройка
 
-
-**Настройка zbxTelegram_config.py**
+### Настройка конфигурационного файла ([zbxTelegram_config.py](https://github.com/xxsokolov/Zabbix-Notification-Telegram/blob/master/zbxTelegram_config.example.py))
 
 
 `tg_proxy` = Отправка через прокси True/False; по-умолчанию True
@@ -73,7 +80,7 @@ vim zbxTelegram_config.py
 `zabbix_api_pass` = Пароль
 
 
-**Настройка Media types в Zabbix**
+### Настройка способа оповещения (Zabbix Media Types)
 
 
 _Name_: ZNT
@@ -91,10 +98,10 @@ _Script parameters_:
 `{ALERT.MESSAGE}`
 
 
-**Настройка Actions**
+### Настройка действия (Zabbix Actions)
 
 
-* Default subject
+* Тема (Zabbix Default Subject)
 
 `{Problem} {TRIGGER.SEVERITY} {{TRIGGER.SEVERITY}}: {EVENT.NAME}`
 
@@ -106,9 +113,9 @@ _Script parameters_:
 
 `{{TRIGGER.SEVERITY}}` - мапинг значений Severity в emoji (config: zabbix_status_emoji_map)
 
-* Default message
+* Сообщение (Zabbix Default Message) 
 
-Для настройки оповещения используется XML разметка _(Исходные данные Вы найдете в actions.example)_
+Для настройки оповещения используется XML разметка _(Исходные данные Вы найдете в [actions.example](https://github.com/xxsokolov/Zabbix-Notification-Telegram/blob/master/actions.example))_
 
 В самом простом рабочем варианте контент из файла _actions.example_ копируется в настройку оповещения, поле `Default message`
 
@@ -130,7 +137,10 @@ _Script parameters_:
 
 <img src="https://imgur.com/m6DosDL.png">
 
-**Тестирование**
+### Тестирование
+
+* Из media type
+<img src="https://imgur.com/6ej0d40.png">
 
 * Из консоли
 ```bash
@@ -140,35 +150,7 @@ _Script parameters_:
 [2019-11-26 11:48:37,723] - PID:73794 - main() - zbxTelegram.py:412 - INFO: Connection check passed (http://127.0.0.1/zabbix/)
 [2019-11-26 11:48:38,653] - PID:73794 - send_messages() - zbxTelegram.py:290 - INFO: Bot @bot(00000000) send photo to @username (00000000)
 ```
-* Из media type
-<img src="https://imgur.com/6ej0d40.png">
 
-
-**Описание настроек**
-
-`<graphs></graphs>` - прикреплять график (True\False)
-
-`<graphlinks>True</graphlinks>` - прикрепить ссылку url на History (True\False)
-
-`<triggerlinks>True</triggerlinks>` - прикрепить ссылку url из триггера (True\False)
-
-`<tag>True</tag>` - прикрепить теги (True\False)
-
-`<graphs_period></graphs_period>` - период графика в секундах
-
-`<itemid></itemid>` - передача itemid {ITEM.ID1}
-
-`<triggerid></triggerid>` - передача triggerid {TRIGGER.ID}
-
-`<eventid></eventid>`- передача eventid {EVENT.ID}
-
-`<title></title>` - заголовок графика {HOST.HOST} - {EVENT.NAME}
-
-`<triggerurl></triggerurl>` - передача url из триггера {TRIGGER.URL}
-
-`<tags></tags>` - передача списка тэгов из триггера {EVENT.TAGS}
-
-
-#### Нотиф:
+### Итоговый результат:
 
 <img src="https://imgur.com/ayKo62v.png">
