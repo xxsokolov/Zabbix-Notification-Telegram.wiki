@@ -1,16 +1,16 @@
 **Zabbix Notification Telegram**
 
 
-  * [Установка](#Установка)
-  * [Настройка](#Настройка)
-    * [Настройка конфигурационного файла](##Настройка-конфигурационного-файла-zbxtelegram_configpy)
-    * [Настройка способа оповещения](#Настройка-способа-оповещения-zabbix-media-types)
-    * [Настройка действия](#Настройка-действия-zabbix-actions)
-  * [Тестирование](#Тестирование)
+  * [Установка](#установка)
+  * [Настройка](#настройка)
+    * [Настройка конфигурационного файла](#настройка-конфигурационного-файла-zbxtelegram_configpy)
+    * [Настройка способа оповещения](#настройка-способа-оповещения-zabbix-media-types)
+    * [Настройка действия](#настройка-действия-zabbix-actions)
+  * [Тестирование](#тестирование)
 
 
 
-## Установка
+## установка
 
 * Становимся пользователем, от имени которого будет работать скрипт на системном уровне (по-умолчанию `zabbix`)
 ```bash
@@ -67,9 +67,9 @@ chmod +x zbxTelegram.py
 vim zbxTelegram_config.py
 ```
  
-## Настройка
+## настройка
 
-### Настройка конфигурационного файла ([zbxTelegram_config.py](https://github.com/xxsokolov/Zabbix-Notification-Telegram/blob/master/zbxTelegram_config.example.py))
+### настройка конфигурационного файла ([zbxTelegram_config.py](https://github.com/xxsokolov/Zabbix-Notification-Telegram/blob/master/zbxTelegram_config.example.py))
 
 
 `tg_proxy` = Отправка через прокси True/False; по-умолчанию True
@@ -85,7 +85,7 @@ vim zbxTelegram_config.py
 `zabbix_api_pass` = Пароль
 
 
-### Настройка способа оповещения (Zabbix Media Types)
+### настройка способа оповещения (Zabbix Media Types)
 
 
 _Name_: ZNT
@@ -103,7 +103,7 @@ _Script parameters_:
 `{ALERT.MESSAGE}`
 
 
-### Настройка действия (Zabbix Actions)
+### настройка действия (Zabbix Actions)
 
 
 * Тема (Zabbix Default Subject)
@@ -142,7 +142,7 @@ _Script parameters_:
 
 <img src="https://imgur.com/m6DosDL.png">
 
-### Тестирование
+### тестирование
 
 * Из media type
 <img src="https://imgur.com/6ej0d40.png">
@@ -156,6 +156,6 @@ _Script parameters_:
 [2019-11-26 11:48:38,653] - PID:73794 - send_messages() - zbxTelegram.py:290 - INFO: Bot @bot(00000000) send photo to @username (00000000)
 ```
 
-### Итоговый результат:
+### итоговый результат:
 
 <img src="https://imgur.com/ayKo62v.png">
